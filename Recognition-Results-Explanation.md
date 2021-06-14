@@ -86,10 +86,10 @@ against_filename : {
 ```
 
 - offset_seconds: offset in seconds between the two files. Positive offset means against file starts x seconds after target file.
-- offset_samples: offset in spectrogram frames.
+- offset_samples: offset in audio samples.
 - confidence: From 0-1, peaks from normalized correlation.
 - locality_seconds: locality tuples in seconds.
-- locality_samples: locality tuples in spectrogram frames.
+- locality_samples: locality tuples in audio samples.
 - sample_rate: inputted sample rate.
 - scaling_factor: max(correlation) / len(correlation) / 65536
 
@@ -98,5 +98,33 @@ against_filename : {
 The locality tuples here are the start of the locality windows. The windows are all the given width unless the audio file is shorter than the locality window, in which case the locality window is the length of the audio file.
 
 ## Correcognize_spectrogram
+
+```
+against_filename : {
+    "offset_seconds" : [float, float,...],
+    "offset_frames" : [int, int,...],
+    "confidence" : [float, float,...],
+    "locality_seconds" : [
+    [(t_offset, a_offset, confidence), ...],
+    ...],
+    "locality_frames" : [
+    [(t_offset, a_offset, confidence), ...],
+    ...],
+    "sample_rate" : int,
+    "scaling_factor" : float,
+}
+```
+
+- offset_seconds: offset in seconds between the two files. Positive offset means against file starts x seconds after target file.
+- offset_frames: offset in spectrogram frames.
+- confidence: From 0-1, peaks from normalized correlation.
+- locality_seconds: locality tuples in seconds.
+- locality_frames: locality tuples in spectrogram frames.
+- sample_rate: inputted sample rate.
+- scaling_factor: max(correlation) / len(correlation) / fingerprint.DEFAULT_WINDOW_SIZE / 100
+
+200 is about the max of the spectrograms, 100 gives a little better range
+
+The locality tuples here are the start of the locality windows. The windows are all the given width unless the audio file is shorter than the locality window, in which case the locality window is the length of the audio file.
 
 ## Visrecognize
