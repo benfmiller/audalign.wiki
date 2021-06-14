@@ -128,3 +128,23 @@ against_filename : {
 The locality tuples here are the start of the locality windows. The windows are all the given width unless the audio file is shorter than the locality window, in which case the locality window is the length of the audio file.
 
 ## Visrecognize
+
+```
+against_filename : {
+    "offset_seconds" : [float, float,...],
+    "offset_frames" : [int, int,...],
+    "num_matches" : [int, int,...],
+    "ssim" : [float, float,...],
+    "mse" : [float, float,...],
+}
+```
+
+- offset_seconds: offset in seconds between the two files. Positive offset means against file starts x seconds after target file.
+- offset_frames: offset in spectrogram frames.
+- num_matches: Number of windows with corresponding offset calculated.
+- ssim: Average ssim for all windows with given offset.
+- mse: Average mse for all windows with given offset. If calc_mse is False, defaults to 20000000.0
+
+mse is not as good for this application as ssim, but it can be calculated if you're curious.
+
+locality is not implemented for this technique. Visrecognize is the most finicky of the recognitions and it relies on a lot of windows to average out to a more accurate result, so locality doesn't work as well for this application as the others.
