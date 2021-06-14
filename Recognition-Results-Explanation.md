@@ -1,8 +1,12 @@
-Recognitions or Matches are the core operation for aligning. Each alignment is made up of separate alignments between each file which are combined and processed to form an alignment
+Recognitions or Matches are the core operation for aligning. Each align function alignment is made up of separate alignments between each file which are combined and processed to form a complete alignment.
 
-There are four different types of recognitions implemented. Recognize uses the fingerprinting technique. Correcognize uses cross-correlation with the audio arrays. Correcognize_spectrogram uses cross-correlation with the audio spectrograms. Visrecognize uses either ssim or mse with the audio spectrograms.
+There are four different types of recognitions implemented. *Recognize* uses the fingerprinting technique. *Correcognize* uses cross-correlation with the audio arrays. *Correcognize_spectrogram* uses cross-correlation with the audio spectrograms. *Visrecognize* uses either ssim or mse with the audio spectrograms.
 
-The target file is the first file passed into the recognition functions. It is also the only file directly passed into the recognition_directory functions. All other files are against files.
+The **target file** is the first file passed into the recognition functions. It is also the only file directly passed into the recognition_directory functions. All other files are against files.
+
+The **order of the results** is by the recognition strength stat, so the first index is always the best alignment between those files.
+
+Formula for seconds to frames: seconds // (fingerprint.DEFULAT_WINDOW_SIZE / sample_rate * fingerprint.DEFAULT_OVERLAP_RATIO)
 
 ## Every Recogition
 
@@ -15,7 +19,7 @@ match_info contains all actual alignment information. Each key in match_info is 
 
 ```
 {
-    "match_time": (float),
+    "match_time": float,
     "match_info": {
         against_filename : {
             ...
@@ -26,9 +30,72 @@ match_info contains all actual alignment information. Each key in match_info is 
 
 Every against_filename dictionary has the key "offset_seconds".
 
+### Locality
+
+Where locality is given, locality tuples are of the form (target_offset, against_offset, confidence). Target_offset is the location of the locality window in the target_file. Against_offset is the location of the locality window in the against file. Confidence is the confidence measure between those specific locality windows.
+
+Each alignment offset between files has its own list of locality tuples. If locality is not given, each list is replaced with None.
+
+---
+
+In the explanations below, I start with against_filename as "match_time" and "match_info" are common to every alignment.
+
 ## Recognize
 
+```
+against_filename : {
+    "offset_seconds" : [float, float,...],
+    "offset_frames" : [int, int,...],
+    "confidence" : [int, int,...],
+    "locality_seconds" : [
+    [(t_offset, a_offset, confidence), ...],
+    [(t_offset, a_offset, confidence), ...],
+    ...],
+    "locality_frames" : [
+    [(t_offset, a_offset, confidence), ...],
+    ...],
+    "locality_frames_setting" : [int]
+}
+```
+
+- offset_seconds: offset in seconds between the two files. Positive offset means against file starts x seconds after target file.
+- offset_frames: offset in spectrogram frames.
+- confidence: number of fingerprints that match between the files.
+- locality_seconds: locality tuples in seconds.
+- locality_frames: locality tuples in spectrogram frames.
+- locality_frames_setting: locality setting after conversion to frames and back to seconds.
+
+The locality tuples here are the center of the locality windows. The windows are of variable length not to exceed the given locality setting. All fingerprints are calculated first, then windows of matching fingerprints are calculated.
+
 ## Correcognize
+
+```
+against_filename : {
+    "offset_seconds" : [float, float,...],
+    "offset_samples" : [int, int,...],
+    "confidence" : [float, float,...],
+    "locality_seconds" : [
+    [(t_offset, a_offset, confidence), ...],
+    ...],
+    "locality_samples" : [
+    [(t_offset, a_offset, confidence), ...],
+    ...],
+    "sample_rate" : int,
+    "scaling_factor" : float,
+}
+```
+
+- offset_seconds: offset in seconds between the two files. Positive offset means against file starts x seconds after target file.
+- offset_samples: offset in spectrogram frames.
+- confidence: From 0-1, peaks from normalized correlation.
+- locality_seconds: locality tuples in seconds.
+- locality_samples: locality tuples in spectrogram frames.
+- sample_rate: inputted sample rate.
+- scaling_factor: max(correlation) / len(correlation) / 65536
+
+65536 is the range of 16 bit audio
+
+The locality tuples here are the start of the locality windows. The windows are all the given width unless the audio file is shorter than the locality window, in which case the locality window is the length of the audio file.
 
 ## Correcognize_spectrogram
 
