@@ -43,3 +43,11 @@ Only fine_align has the "fine_match_info" key. The three regular alignments all 
     }
 }
 ```
+
+The "file_name_a", "file_name_b", ... keys are the relative offsets determined by alignment for every file with an alignment found. Those are what is used when writing the files to a destination directory.
+
+Each item in "match_info" is a target file key and the recognition against all other files as the value. This is the same result from the corresponding recognition technique. For more info on those results, go to [Recognition Results Explanation](https://github.com/benfmiller/audalign/wiki/Recognition-Results-Explanation).
+
+For fine_align, each item in "fine_match_info" is the target file key and the recognition against all other files as the value with the files pre-shifted by the previous alignment and recognzed within the max_lags.
+
+"names_and_paths" is a dictionary of the file names and their paths, mostly for use in fine_align.
