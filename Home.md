@@ -10,9 +10,7 @@ For information on the implementations of the recognition functions, go to [Reco
 
 ---
 
-The objective of audalign is to align files, afterall. The various alignment funcitons are discussed at [Alignment Functions Explanation](https://github.com/benfmiller/audalign/wiki/Alignment-Functions-Explanation)
-
-For more information on the results of the alignment functions, go to [Alignment Results Explanation](https://github.com/benfmiller/audalign/wiki/Alignment-Results-Explanation)
+The objective of audalign is to align files, afterall. The various alignment funcitons and their results are discussed at [Alignment Functions Details](https://github.com/benfmiller/audalign/wiki/Alignment-Functions-Details)
 
 ---
 
