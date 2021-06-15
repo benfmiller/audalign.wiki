@@ -53,6 +53,7 @@ The scaling factor is calculated by: max(correlation) / len(correlation) / 65536
 - very fast without locality
 - always returns a result
 - not much to configure
+- not memory intensive
 
 ### Cons
 
@@ -75,6 +76,7 @@ The scaling factor is calculated by: max(correlation) / len(correlation) / finge
 - very fast without locality
 - always returns a result
 - not much to configure
+- not memory intensive
 
 ### Cons
 
@@ -84,29 +86,27 @@ The scaling factor is calculated by: max(correlation) / len(correlation) / finge
 
 ## Visrecognize
 
-# Not done here down!!
+visrecognize operates on the spectrograms of the audio files. It has the same accuracy time-wise as fingerprinting. It can be difficult to get results as small changes to volume_threshold result in huge differences in computation time. This method is able to pull some features out of audio than fingerprinting, but is very susceptible to noise. It relies on longer audio files to cancel out noise interference as a single noise event might have a great ssim value, but only have one match with that offset.
 
-visrecognize operates on the spectrograms of the audio files. It has the same accuracy time-wise as fingerprinting. Correlation_spectrogram also always returns a result, even if there isn't enough confidence to guarantee it. This method is more feature based and better able to pull a feature out of the signal than regular correlation, but faces the same problems with spectrograms as fingerprinting.
+The spectrograms of the audio files are calculated, then windows with max values greater than volume_threshold are compared. Structural similarity is the main confidence measure; mean squared error can also be calculated, though it is not nearly as good as ssim.
 
-All values passed into kwargs are sent to scipy.signal.find_peaks.
+volume floor does an np.clip to bring the lowest values up to the given value.
 
-Reducing the sample rate mainly gets rid of higher frequency noise, which can be beneficial, and it doesn't affect speed much if at all. The default sample rate is the same throughout audalign and can be found in fingerprint.py, which is 44100.
+img_width allows you to compare larger or smaller windows.
 
-The scaling factor is calculated by: max(correlation) / len(correlation) / fingerprint.DEFAULT_WINDOW_SIZE / 100. This normalizes for audio file length and the 100 gives a more understandable range of values.
+Scaling the spectrogram seemed like an exciting course of action, but it ended up only hurting results. I invite you to mess with it. Hopefully it proves more useful to you than it did to me.
+
+In order to get better results with this method than the others, I usually had to adjust the volume_threshold low enough to take around 30 minutes to calculate. The computation time was only sometimes worth it as it seemed to be accurate about 40% of the time. That was on cases where correlation and fingerprinting was unable to get any correct results at all, so it is significantly better.
 
 ### Pros
 
-- Better feature extraction than correlation
-- very fast without locality
-- always returns a result
-- not much to configure
+- Can extract features better than other methods
+- Not very memory intensive compared to fingerprinting
 
 ### Cons
 
-- More sensitive to noise than fingerprinting
+- requires longer audio files
+- requires lots of parameter tuning
+- Most sensitive to noise
 - Less accurate time-wise than correlation ( within roughly 0.04 seconds )
-- locality takes longer the smaller the locality window
-
-### Pros
-
-### Cons
+- Good accuracy requires long computations ( minutes up to an hour )
