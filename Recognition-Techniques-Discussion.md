@@ -2,6 +2,8 @@ For details on the results of the recognitions, see [Recognition Results Explana
 
 There are four different types of recognitions implemented. [Recognize](#Recognize) uses the fingerprinting technique. [Correcognize](#Correcognize) uses cross-correlation with the audio arrays. [Correcognize_spectrogram](#Correcognize_spectrogram) uses cross-correlation with the audio spectrograms. [Visrecognize](#Visrecognize) uses either ssim or mse with the audio spectrograms.
 
+All files when read are converted to 1 channel, 16 bit, 44100 hertz, and normalized. This gave the best results in all applications. For correlations, sample rate can be changed with the function parameter.
+
 ## Recognize
 
 Recognize is the primary functionality of audalign, though it isn't perfect for all applications, which is where the other methods shine. It is the most robust out of all the techniques.
