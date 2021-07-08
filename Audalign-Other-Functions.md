@@ -13,6 +13,7 @@ getters and setters for:
 - clear_fingerprints: Clears all fingerprints.
 - fingerprint_directory: fingerprints directory for use in recognize.
 - fingerprint_file: fingerprints file for use in recognize.
+- rank_alignment: ranks alignment or recognition. Each recognition is given a value from 1-10. Not definitive, but a good indicator.
 
 ## Helpful and Useful Functions
 
