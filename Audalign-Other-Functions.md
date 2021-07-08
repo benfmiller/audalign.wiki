@@ -23,3 +23,7 @@ getters and setters for:
 - convert_audio_file: converts audio file to given format if ffmpeg supports it.
 - remove_noise_file: wrap around timsainburg's [Noisereduce](https://timsainburg.com/noise-reduction-python.html)
 - remove_noise_directory: wrap around timsainburg's [Noisereduce](https://timsainburg.com/noise-reduction-python.html)
+- uniform_level_file: levels the file using windows that are either normalized or leveled by average sound level
+- uniform_level_directory: levels the directory using windows that are either normalized or leveled by average sound level
+
+Uniform leveling pairs well with removing noise. Leveling the file boosts important sound events without losing any data so they have a larger influence in alignments. Removing the noise afterward ensures boosted noise isn't reflected in alignments.
