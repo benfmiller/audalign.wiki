@@ -23,3 +23,8 @@ getters and setters for:
 - convert_audio_file: converts audio file to given format if ffmpeg supports it.
 - remove_noise_file: wrap around timsainburg's [Noisereduce](https://timsainburg.com/noise-reduction-python.html)
 - remove_noise_directory: wrap around timsainburg's [Noisereduce](https://timsainburg.com/noise-reduction-python.html)
+- recalc_shifts: recalculates shifts from previous alignment. option to choose key to calculate by or match index.
+- write_shifts_from_results: writes results from previous alignment. can choose different different source files.
+- pretty_print_results: nifty pretty printer for recognitions or alignments.
+- pretty_print_recognition: nifty pretty printer for recognitions.
+- pretty_print_alignment: nifty pretty printer for alignments.
