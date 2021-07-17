@@ -25,8 +25,16 @@ match_info contains all actual alignment information. Each key in match_info is 
             ...
         }
     }
+    "rankings" : {
+        "match_info" : {
+            "against_file" : int,
+            ...
+        }
+    }
 }
 ```
+
+Rankings are from 1-10 with 10 being the best alignment. They are not proof of a good or bad alignment, but they give a good indication of the alignment quality.
 
 Every against_filename dictionary has the key "offset_seconds".
 

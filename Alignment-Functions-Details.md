@@ -11,7 +11,7 @@ Fine_align cannot be used without one of the other align functions. Max_lags is 
 
 # Results
 
-Only fine_align has the "fine_match_info" key. The three regular alignments all have the same output.
+Only fine_align has the "fine_match_info" key. The three regular alignments all have the same output. "fine_match_info" is only present in rankings if doing a fine_align.
 
 ```
 {
@@ -40,6 +40,22 @@ Only fine_align has the "fine_match_info" key. The three regular alignments all 
         "file_basename" : "relative path",
         "file_basename" : "relative path",
         ...,
+    },
+    "rankings" : {
+        "fine_match_info" : {
+            "target_file" : {
+                "against_file" : int,
+                ...
+            },
+            ...
+        }
+        "match_info" : {
+            "target_file" : {
+                "against_file" : int,
+                ...
+            },
+            ...
+        }
     }
 }
 ```
@@ -51,3 +67,5 @@ Each item in "match_info" is a target file key and the recognition against all o
 For fine_align, each item in "fine_match_info" is the target file key and the recognition against all other files as the value with the files pre-shifted by the previous alignment and recognzed within the max_lags.
 
 "names_and_paths" is a dictionary of the file names and their paths, mostly for use in fine_align.
+
+"rankings" is included in each recognition or alignment. Rankings are from 1-10 with 10 being the best alignment. They are not proof of a good or bad alignment, but they give a good indication of the alignment quality.

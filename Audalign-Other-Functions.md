@@ -13,6 +13,7 @@ getters and setters for:
 - clear_fingerprints: Clears all fingerprints.
 - fingerprint_directory: fingerprints directory for use in recognize.
 - fingerprint_file: fingerprints file for use in recognize.
+- rank_alignment: ranks alignment or recognition. Each recognition is given a value from 1-10. Not definitive, but a good indicator.
 
 ## Helpful and Useful Functions
 
@@ -23,8 +24,12 @@ getters and setters for:
 - convert_audio_file: converts audio file to given format if ffmpeg supports it.
 - remove_noise_file: wrap around timsainburg's [Noisereduce](https://timsainburg.com/noise-reduction-python.html)
 - remove_noise_directory: wrap around timsainburg's [Noisereduce](https://timsainburg.com/noise-reduction-python.html)
+- uniform_level_file: levels the file using windows that are either normalized or leveled by average sound level
+- uniform_level_directory: levels the directory using windows that are either normalized or leveled by average sound level
 - recalc_shifts: recalculates shifts from previous alignment. option to choose key to calculate by or match index.
 - write_shifts_from_results: writes results from previous alignment. can choose different different source files.
 - pretty_print_results: nifty pretty printer for recognitions or alignments.
 - pretty_print_recognition: nifty pretty printer for recognitions.
 - pretty_print_alignment: nifty pretty printer for alignments.
+
+Uniform leveling pairs well with removing noise. Leveling the file boosts important sound events without losing any data so they have a larger influence in alignments. Removing the noise afterward ensures boosted noise isn't reflected in alignments.
