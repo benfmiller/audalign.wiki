@@ -6,7 +6,7 @@ The **target file** is the first file passed into the recognition functions. It 
 
 The **order of the results** is by the recognition strength stat, so the first index is always the best alignment between those files.
 
-Formula for seconds to frames: seconds // (fingerprint.DEFULAT_WINDOW_SIZE / sample_rate * fingerprint.DEFAULT_OVERLAP_RATIO)
+Formula for seconds to frames: seconds // (fingerprint.DEFULAT_WINDOW_SIZE / sample_rate * (1-fingerprint.DEFAULT_OVERLAP_RATIO))
 
 ## Every Recogition
 
@@ -54,7 +54,7 @@ against_filename : {
     "locality_frames" : [
     [(t_offset, a_offset, confidence), ...],
     ...],
-    "locality_frames_setting" : [int]
+    "locality_frames_setting" : int
 }
 ```
 
