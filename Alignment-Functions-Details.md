@@ -44,7 +44,7 @@ Only fine_align has the "fine_match_info" key. The three regular alignments all 
 }
 ```
 
-The "file_name_a", "file_name_b", ... keys are the relative offsets determined by alignment for every file with an alignment found. Those are what is used when writing the files to a destination directory.
+The "file_name_a", "file_name_b", ... keys are the relative offsets determined by alignment for every file with an alignment found. Those are what is used when writing the files to a destination directory. The offsets are calculated so that the corresonding length of silence just needs to be placed before each file. You can do this manually in a DAW or using the write_destination or the write_shifts_from_results function in audalign.
 
 Each item in "match_info" is a target file key and the recognition against all other files as the value. This is the same result from the corresponding recognition technique. For more info on those results, go to [Recognition Results Explanation](https://github.com/benfmiller/audalign/wiki/Recognition-Results-Explanation).
 
