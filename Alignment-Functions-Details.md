@@ -9,6 +9,8 @@ All functions support the parameters for each of the recognizes. If you give par
 
 Fine_align cannot be used without one of the other align functions. Max_lags is the maximum offset in seconds, so it narrows the alignment. Correlation is the most accurate time-wise, so it is the default for fine_align. Fingerprinting is usually the best bet for finding the correct alignment, so using both techniques gets the best of both techniques. If you want to use the second best alignment from the regular align funcitons, match_index will reorder them.
 
+**Fingerprints in alignments are independent from previous fingerprints.** If you want to use previous fingerprints in an alignment, save those fingerprints using the *save_fingerprinted_files* method, then give that file name as the *load_fingerprints* option in the alignment.
+
 # Results
 
 Only fine_align has the "fine_match_info" key. The three regular alignments all have the same output. "fine_match_info" is only present in rankings if doing a fine_align.
