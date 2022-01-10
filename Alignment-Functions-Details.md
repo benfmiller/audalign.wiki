@@ -7,9 +7,9 @@ There are four different types of alignment functions implemented.
 
 All functions support the parameters for each of the recognizes. If you give parameters that are only used for a different technique, they are ignored. For more details on the parameters for each technique, look at the function docs or [Recognition Results Explanation](https://github.com/benfmiller/audalign/wiki/Recognition-Results-Explanation).
 
-Fine_align cannot be used without one of the other align functions. Max_lags is the maximum offset in seconds, so it narrows the alignment. Correlation is the most accurate time-wise, so it is the default for fine_align. Fingerprinting is usually the best bet for finding the correct alignment, so using both techniques gets the best of both techniques. If you want to use the second best alignment from the regular align funcitons, match_index will reorder them.
+Fine_align cannot be used without first getting results from one of the other align functions. Max_lags is the maximum offset in seconds, so it narrows the alignment. Correlation is the most accurate time-wise, so it is the default for fine_align. Fingerprinting is usually the best bet for finding the correct alignment, so using both techniques gets the best of both techniques. If you want to use the second best alignment from the regular align funcitons, match_index will reorder them.
 
-**Fingerprints in alignments are independent from previous fingerprints.** If you want to use previous fingerprints in an alignment, save those fingerprints using the *save_fingerprinted_files* method, then give that file name as the *load_fingerprints* option in the alignment.
+**Fingerprints in alignments are not independent from previous fingerprints except for in fine_align.**
 
 # Results
 

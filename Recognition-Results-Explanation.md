@@ -1,12 +1,12 @@
 For details on the recognitions techniques and implementations, see [Recognition Techniques Discussion](https://github.com/benfmiller/audalign/wiki/Recognition-Techniques-Discussion).
 
-There are four different types of recognitions implemented. [Recognize](#Recognize) uses the fingerprinting technique. [Correcognize](#Correcognize) uses cross-correlation with the audio arrays. [Correcognize_spectrogram](#Correcognize_spectrogram) uses cross-correlation with the audio spectrograms. [Visrecognize](#Visrecognize) uses either ssim or mse with the audio spectrograms.
+There are four different types of recognitions implemented. [FingerprintRecognizer](#FingerprintRecognizer) uses the fingerprinting technique. [CorrelationRecognizer](#CorrelationRecognizer) uses cross-correlation with the audio arrays. [CorrelationSpectrogramRecognizer](#CorrelationSpectrogramRecognizer) uses cross-correlation with the audio spectrograms. [VisualRecognizer](#VisualRecognizer) uses either ssim or mse with the audio spectrograms.
 
 The **target file** is the first file passed into the recognition functions. It is also the only file directly passed into the recognition_directory functions. All other files are against files.
 
 The **order of the results** is by the recognition strength stat, so the first index is always the best alignment between those files.
 
-Formula for seconds to frames: seconds // (fingerprint.DEFULAT_WINDOW_SIZE / sample_rate * (1-fingerprint.DEFAULT_OVERLAP_RATIO))
+Formula for seconds to frames: seconds // (`config.fft_window_size` / sample_rate * (1-`config.DEFAULT_OVERLAP_RATIO`))
 
 ## Every Recogition
 
@@ -48,7 +48,7 @@ Each alignment offset between files has its own list of locality tuples. If loca
 
 In the explanations below, I start with against_filename as "match_time" and "match_info" are common to every alignment.
 
-## Recognize
+## FingerprintRecognizer
 
 ```
 against_filename : {
@@ -75,7 +75,7 @@ against_filename : {
 
 The locality tuples here are the center of the locality windows. The windows are of variable length not to exceed the given locality setting. All fingerprints are calculated first, then windows of matching fingerprints are calculated.
 
-## Correcognize
+## CorrelationRecognizer
 
 ```
 against_filename : {
@@ -105,7 +105,7 @@ against_filename : {
 
 The locality tuples here are the start of the locality windows. The windows are all the given width unless the audio file is shorter than the locality window, in which case the locality window is the length of the audio file.
 
-## Correcognize_spectrogram
+## CorrelationSpectrogramRecognizer
 
 ```
 against_filename : {
@@ -129,13 +129,13 @@ against_filename : {
 - locality_seconds: locality tuples in seconds.
 - locality_frames: locality tuples in spectrogram frames.
 - sample_rate: inputted sample rate.
-- scaling_factor: max(correlation) / len(correlation) / fingerprint.DEFAULT_WINDOW_SIZE / 100
+- scaling_factor: max(correlation) / len(correlation) / `config.fft_window_size` / 100
 
 200 is about the max of the spectrograms, 100 gives a little better range
 
 The locality tuples here are the start of the locality windows. The windows are all the given width unless the audio file is shorter than the locality window, in which case the locality window is the length of the audio file.
 
-## Visrecognize
+## VisualRecognizer
 
 ```
 against_filename : {
@@ -155,4 +155,4 @@ against_filename : {
 
 mse is not as good for this application as ssim, but it can be calculated if you're curious.
 
-locality is not implemented for this technique. Visrecognize is the most finicky of the recognitions and it relies on a lot of windows to average out to a more accurate result, so locality doesn't work as well for this application as the others.
+locality is not implemented for this technique. VisualRecognizer is the most finicky of the recognitions and it relies on a lot of windows to average out to a more accurate result, so locality doesn't work as well for this application as the others.
