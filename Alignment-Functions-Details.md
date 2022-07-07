@@ -17,12 +17,12 @@ Only fine_align has the "fine_match_info" key. The three regular alignments all 
 
 ```
 {
-    "file_name_a" : int,
-    "file_name_b" : int,
+    "file_name_a" : float,
+    "file_name_b" : float,
     ...,
     "match_info" : {
         "target_file" : {
-            "match_time" : int,
+            "match_time" : float,
             "match_info" : {
                 ...
             }
@@ -31,7 +31,7 @@ Only fine_align has the "fine_match_info" key. The three regular alignments all 
     },
     "fine_match_info" : {
         "target_file" : {
-            "match_time" : int,
+            "match_time" : float,
             "match_info" : {
                 ...
             }
@@ -46,14 +46,14 @@ Only fine_align has the "fine_match_info" key. The three regular alignments all 
     "rankings" : {
         "fine_match_info" : {
             "target_file" : {
-                "against_file" : int,
+                "against_file" : float,
                 ...
             },
             ...
         }
         "match_info" : {
             "target_file" : {
-                "against_file" : int,
+                "against_file" : float,
                 ...
             },
             ...

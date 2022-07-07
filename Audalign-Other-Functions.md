@@ -35,6 +35,7 @@ getters and setters for:
 - `uniform_level_directory`: levels the directory using windows that are either normalized or leveled by average sound level
 - `recalc_shifts`: recalculates shifts from previous alignment. option to choose key to calculate by or match index.
 - `write_shifts_from_results`: writes results from previous alignment. can choose different different source files.
+    - unprocessed parameter writes files without normalized or converting sample rate or sample width
 - `pretty_print_results`: nifty pretty printer for recognitions or alignments. Internally calls the other two pretty prints
 - `pretty_print_recognition`: nifty pretty printer for recognitions.
 - `pretty_print_alignment`: nifty pretty printer for alignments.
